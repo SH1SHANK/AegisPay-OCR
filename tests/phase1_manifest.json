@@ -1,0 +1,542 @@
+[
+  {
+    "document_id": "DOC-00011",
+    "layout": "banded_striped",
+    "input_type": "pdf",
+    "relpath": "datasets/AegisPay_Synthetic_Dataset_v2/documents/pdf/DOC-00011.pdf",
+    "invoice_id": "INV-00011",
+    "expected": {
+      "vendor_name": "Silverline Services Ltd",
+      "vendor_tax_id": "15UKBJZ9669I1Z9",
+      "buyer_name": "AegisPay Technologies Pvt Ltd",
+      "buyer_tax_id": "36AABCA9999K1Z5",
+      "invoice_number": "SIL-2411-0495",
+      "invoice_date": "2024-11-30",
+      "due_date": "2025-01-14",
+      "po_number": "PO-00517",
+      "currency": "USD",
+      "subtotal": "750.28",
+      "tax_rate": "0.07",
+      "tax_amount": "52.52",
+      "discount": "38.23",
+      "shipping_cost": "0.0",
+      "total_amount": "764.57",
+      "line_items": [
+        {
+          "description": "Regulatory Compliance Advisory Hours",
+          "quantity": "11",
+          "unit_price": "36.05",
+          "line_total": "396.55"
+        },
+        {
+          "description": "Regulatory Compliance Advisory Hours",
+          "quantity": "13",
+          "unit_price": "27.21",
+          "line_total": "353.73"
+        }
+      ]
+    }
+  },
+  {
+    "document_id": "DOC-00015",
+    "layout": "banded_striped",
+    "input_type": "png",
+    "relpath": "datasets/AegisPay_Synthetic_Dataset_v2/documents/images/DOC-00015_p1.png",
+    "invoice_id": "INV-00015",
+    "expected": {
+      "vendor_name": "Pinnacle Ventures Corp",
+      "vendor_tax_id": "36YEACE1521S1Z7",
+      "buyer_name": "AegisPay Technologies Pvt Ltd",
+      "buyer_tax_id": "36AABCA9999K1Z5",
+      "invoice_number": "PIN-2412-0290",
+      "invoice_date": "2024-12-02",
+      "due_date": "2024-12-17",
+      "po_number": "PO-00096",
+      "currency": "INR",
+      "subtotal": "39024.07",
+      "tax_rate": "0.18",
+      "tax_amount": "7024.33",
+      "discount": "902.91",
+      "shipping_cost": "0.0",
+      "total_amount": "45145.49",
+      "line_items": [
+        {
+          "description": "Campus Janitorial & Hygiene Contract",
+          "quantity": "8",
+          "unit_price": "1880.24",
+          "line_total": "15041.92"
+        },
+        {
+          "description": "Backup Generator Diesel & Tuning",
+          "quantity": "3",
+          "unit_price": "1853.65",
+          "line_total": "5560.95"
+        },
+        {
+          "description": "Fire Suppression System Certification",
+          "quantity": "8",
+          "unit_price": "2302.65",
+          "line_total": "18421.2"
+        }
+      ]
+    }
+  },
+  {
+    "document_id": "DOC-00028",
+    "layout": "classic_corporate",
+    "input_type": "pdf",
+    "relpath": "datasets/AegisPay_Synthetic_Dataset_v2/documents/pdf/DOC-00028.pdf",
+    "invoice_id": "INV-00028",
+    "expected": {
+      "vendor_name": "Lumina Dynamics GmbH",
+      "vendor_tax_id": "35GAKGJ1157K1Z1",
+      "buyer_name": "AegisPay Technologies Pvt Ltd",
+      "buyer_tax_id": "36AABCA9999K1Z5",
+      "invoice_number": "LUM-2412-0374",
+      "invoice_date": "2024-12-09",
+      "due_date": "2025-01-08",
+      "po_number": "PO-00856",
+      "currency": "INR",
+      "subtotal": "31761.42",
+      "tax_rate": "0.18",
+      "tax_amount": "5717.06",
+      "discount": "0.0",
+      "shipping_cost": "0.0",
+      "total_amount": "37478.48",
+      "line_items": [
+        {
+          "description": "A4 Recycled Copier Paper Carton",
+          "quantity": "7",
+          "unit_price": "1349.4",
+          "line_total": "9445.8"
+        },
+        {
+          "description": "Laser Toner Cartridge Multi-Pack",
+          "quantity": "14",
+          "unit_price": "570.45",
+          "line_total": "7986.3"
+        },
+        {
+          "description": "A4 Recycled Copier Paper Carton",
+          "quantity": "4",
+          "unit_price": "3582.33",
+          "line_total": "14329.32"
+        }
+      ]
+    }
+  },
+  {
+    "document_id": "DOC-00050",
+    "layout": "classic_corporate",
+    "input_type": "png",
+    "relpath": "datasets/AegisPay_Synthetic_Dataset_v2/documents/images/DOC-00050_p1.png",
+    "invoice_id": "INV-00050",
+    "expected": {
+      "vendor_name": "Emerald Logistics Ltd",
+      "vendor_tax_id": "23YHTVQ5485E1Z4",
+      "buyer_name": "AegisPay Technologies Pvt Ltd",
+      "buyer_tax_id": "36AABCA9999K1Z5",
+      "invoice_number": "EME-2412-0495",
+      "invoice_date": "2024-12-14",
+      "due_date": "2025-01-13",
+      "po_number": "PO-02365",
+      "currency": "INR",
+      "subtotal": "6321.34",
+      "tax_rate": "0.12",
+      "tax_amount": "758.56",
+      "discount": "456.19",
+      "shipping_cost": "2500.0",
+      "total_amount": "9123.71",
+      "line_items": [
+        {
+          "description": "Container Drayage & Port Handling",
+          "quantity": "10",
+          "unit_price": "108.83",
+          "line_total": "1088.3"
+        },
+        {
+          "description": "Container Drayage & Port Handling",
+          "quantity": "13",
+          "unit_price": "194.48",
+          "line_total": "2528.24"
+        },
+        {
+          "description": "Last-Mile Express Parcel Batch",
+          "quantity": "4",
+          "unit_price": "197.26",
+          "line_total": "789.04"
+        },
+        {
+          "description": "Last-Mile Express Parcel Batch",
+          "quantity": "2",
+          "unit_price": "957.88",
+          "line_total": "1915.76"
+        }
+      ]
+    }
+  },
+  {
+    "document_id": "DOC-00009",
+    "layout": "compact_ledger",
+    "input_type": "pdf",
+    "relpath": "datasets/AegisPay_Synthetic_Dataset_v2/documents/pdf/DOC-00009.pdf",
+    "invoice_id": "INV-00009",
+    "expected": {
+      "vendor_name": "Jupiter Supply LLP",
+      "vendor_tax_id": "30BBANA7637Y1Z4",
+      "buyer_name": "AegisPay Technologies Pvt Ltd",
+      "buyer_tax_id": "36AABCA9999K1Z5",
+      "invoice_number": "JUP-2411-0435",
+      "invoice_date": "2024-11-28",
+      "due_date": "2025-01-27",
+      "po_number": "PO-01388",
+      "currency": "USD",
+      "subtotal": "3241.8",
+      "tax_rate": "0.0",
+      "tax_amount": "0.0",
+      "discount": "155.06",
+      "shipping_cost": "14.37",
+      "total_amount": "3101.11",
+      "line_items": [
+        {
+          "description": "Financial Risk Audit Engagement",
+          "quantity": "11",
+          "unit_price": "53.5",
+          "line_total": "588.5"
+        },
+        {
+          "description": "Contract Drafting & IP Review",
+          "quantity": "7",
+          "unit_price": "73.64",
+          "line_total": "515.48"
+        },
+        {
+          "description": "Taxation Structuring Consultation",
+          "quantity": "10",
+          "unit_price": "123.8",
+          "line_total": "1238.0"
+        },
+        {
+          "description": "Regulatory Compliance Advisory Hours",
+          "quantity": "9",
+          "unit_price": "99.98",
+          "line_total": "899.82"
+        }
+      ]
+    }
+  },
+  {
+    "document_id": "DOC-00026",
+    "layout": "compact_ledger",
+    "input_type": "png",
+    "relpath": "datasets/AegisPay_Synthetic_Dataset_v2/documents/images/DOC-00026_p1.png",
+    "invoice_id": "INV-00026",
+    "expected": {
+      "vendor_name": "Jupiter Supply LLP",
+      "vendor_tax_id": "30BBANA7637Y1Z4",
+      "buyer_name": "AegisPay Technologies Pvt Ltd",
+      "buyer_tax_id": "36AABCA9999K1Z5",
+      "invoice_number": "JUP-2412-0447",
+      "invoice_date": "2024-12-08",
+      "due_date": "2025-02-06",
+      "po_number": "PO-00443",
+      "currency": "INR",
+      "subtotal": "420757.1",
+      "tax_rate": "0.18",
+      "tax_amount": "75736.28",
+      "discount": "18718.79",
+      "shipping_cost": "2500.0",
+      "total_amount": "480274.59",
+      "line_items": [
+        {
+          "description": "Vendor Due Diligence Assessment",
+          "quantity": "1",
+          "unit_price": "135244.38",
+          "line_total": "135244.38"
+        },
+        {
+          "description": "Regulatory Compliance Advisory Hours",
+          "quantity": "1",
+          "unit_price": "51249.46",
+          "line_total": "51249.46"
+        },
+        {
+          "description": "Vendor Due Diligence Assessment",
+          "quantity": "1",
+          "unit_price": "144518.46",
+          "line_total": "144518.46"
+        }
+      ]
+    }
+  },
+  {
+    "document_id": "DOC-00003",
+    "layout": "executive_two_col",
+    "input_type": "pdf",
+    "relpath": "datasets/AegisPay_Synthetic_Dataset_v2/documents/pdf/DOC-00003.pdf",
+    "invoice_id": "INV-00003",
+    "expected": {
+      "vendor_name": "Apex Precision Group",
+      "vendor_tax_id": "SG-66882385X",
+      "buyer_name": "AegisPay Technologies Pvt Ltd",
+      "buyer_tax_id": "36AABCA9999K1Z5",
+      "invoice_number": "APE-2411-0224",
+      "invoice_date": "2024-11-22",
+      "due_date": "2024-12-22",
+      "po_number": "PO-01781",
+      "currency": "USD",
+      "subtotal": "1154.11",
+      "tax_rate": "0.0",
+      "tax_amount": "0.0",
+      "discount": "0.0",
+      "shipping_cost": "5.39",
+      "total_amount": "1154.11",
+      "line_items": [
+        {
+          "description": "Cloud Compute Cluster Subscription",
+          "quantity": "3",
+          "unit_price": "70.66",
+          "line_total": "211.98"
+        },
+        {
+          "description": "Cloud Compute Cluster Subscription",
+          "quantity": "8",
+          "unit_price": "48.24",
+          "line_total": "385.92"
+        },
+        {
+          "description": "Database Backup & Archival Storage",
+          "quantity": "12",
+          "unit_price": "10.69",
+          "line_total": "128.28"
+        }
+      ]
+    }
+  },
+  {
+    "document_id": "DOC-00006",
+    "layout": "executive_two_col",
+    "input_type": "png",
+    "relpath": "datasets/AegisPay_Synthetic_Dataset_v2/documents/images/DOC-00006_p1.png",
+    "invoice_id": "INV-00006",
+    "expected": {
+      "vendor_name": "Westgate Enterprises Corp",
+      "vendor_tax_id": "18VCKXT6319Z1Z8",
+      "buyer_name": "AegisPay Technologies Pvt Ltd",
+      "buyer_tax_id": "36AABCA9999K1Z5",
+      "invoice_number": "WES-2411-0131",
+      "invoice_date": "2024-11-24",
+      "due_date": "2025-01-23",
+      "po_number": "PO-00830",
+      "currency": "INR",
+      "subtotal": "60665.63",
+      "tax_rate": "0.18",
+      "tax_amount": "10919.81",
+      "discount": "3408.83",
+      "shipping_cost": "0.0",
+      "total_amount": "68176.61",
+      "line_items": [
+        {
+          "description": "Product Explainer Video Production",
+          "quantity": "8",
+          "unit_price": "4767.33",
+          "line_total": "38138.64"
+        },
+        {
+          "description": "Digital Campaign Media Spend",
+          "quantity": "1",
+          "unit_price": "22526.99",
+          "line_total": "22526.99"
+        }
+      ]
+    }
+  },
+  {
+    "document_id": "DOC-00008",
+    "layout": "modern_minimal",
+    "input_type": "pdf",
+    "relpath": "datasets/AegisPay_Synthetic_Dataset_v2/documents/pdf/DOC-00008.pdf",
+    "invoice_id": "INV-00008",
+    "expected": {
+      "vendor_name": "BlueWave Industrial Pvt Ltd",
+      "vendor_tax_id": "31HRSOO8460X1Z6",
+      "buyer_name": "AegisPay Technologies Pvt Ltd",
+      "buyer_tax_id": "36AABCA9999K1Z5",
+      "invoice_number": "BLU-2411-0301",
+      "invoice_date": "2024-11-26",
+      "due_date": "2024-12-11",
+      "po_number": "PO-01664",
+      "currency": "INR",
+      "subtotal": "114535.42",
+      "tax_rate": "0.18",
+      "tax_amount": "20616.38",
+      "discount": "6457.23",
+      "shipping_cost": "450.0",
+      "total_amount": "129144.57",
+      "line_items": [
+        {
+          "description": "Trade Expo Booth Fabrication",
+          "quantity": "3",
+          "unit_price": "17174.24",
+          "line_total": "51522.72"
+        },
+        {
+          "description": "Digital Campaign Media Spend",
+          "quantity": "2",
+          "unit_price": "15712.62",
+          "line_total": "31425.24"
+        },
+        {
+          "description": "Digital Campaign Media Spend",
+          "quantity": "2",
+          "unit_price": "15793.73",
+          "line_total": "31587.46"
+        }
+      ]
+    }
+  },
+  {
+    "document_id": "DOC-00012",
+    "layout": "modern_minimal",
+    "input_type": "png",
+    "relpath": "datasets/AegisPay_Synthetic_Dataset_v2/documents/images/DOC-00012_p1.png",
+    "invoice_id": "INV-00012",
+    "expected": {
+      "vendor_name": "Silverline Industrial Pvt Ltd",
+      "vendor_tax_id": "34EZSLR1193V1Z4",
+      "buyer_name": "AegisPay Technologies Pvt Ltd",
+      "buyer_tax_id": "36AABCA9999K1Z5",
+      "invoice_number": "SIL-2411-0423",
+      "invoice_date": "2024-11-30",
+      "due_date": "2025-01-14",
+      "po_number": "PO-00999",
+      "currency": "INR",
+      "subtotal": "294711.26",
+      "tax_rate": "0.18",
+      "tax_amount": "53048.03",
+      "discount": "0.0",
+      "shipping_cost": "1200.0",
+      "total_amount": "348959.29",
+      "line_items": [
+        {
+          "description": "Electrolytic Copper Busbar Stock",
+          "quantity": "2",
+          "unit_price": "55353.33",
+          "line_total": "110706.66"
+        },
+        {
+          "description": "Industrial Grade Polymer Resin Pellets",
+          "quantity": "1",
+          "unit_price": "86782.3",
+          "line_total": "86782.3"
+        },
+        {
+          "description": "Industrial Grade Polymer Resin Pellets",
+          "quantity": "2",
+          "unit_price": "48611.15",
+          "line_total": "97222.3"
+        }
+      ]
+    }
+  },
+  {
+    "document_id": "DOC-00025",
+    "layout": "multipage_detailed",
+    "input_type": "pdf",
+    "relpath": "datasets/AegisPay_Synthetic_Dataset_v2/documents/pdf/DOC-00025.pdf",
+    "invoice_id": "INV-00025",
+    "expected": {
+      "vendor_name": "Lumina Systems Group",
+      "vendor_tax_id": "DE761587312",
+      "buyer_name": "AegisPay Technologies Pvt Ltd",
+      "buyer_tax_id": "36AABCA9999K1Z5",
+      "invoice_number": "LUM-2412-0392",
+      "invoice_date": "2024-12-08",
+      "due_date": "2025-02-06",
+      "po_number": "PO-01103",
+      "currency": "INR",
+      "subtotal": "50084.7",
+      "tax_rate": "0.18",
+      "tax_amount": "9015.25",
+      "discount": "2933.33",
+      "shipping_cost": "2500.0",
+      "total_amount": "58666.62",
+      "line_items": [
+        {
+          "description": "A4 Recycled Copier Paper Carton",
+          "quantity": "3",
+          "unit_price": "2513.5",
+          "line_total": "7540.5"
+        },
+        {
+          "description": "Ergonomic Mesh Task Chair",
+          "quantity": "3",
+          "unit_price": "3949.82",
+          "line_total": "11849.46"
+        },
+        {
+          "description": "Desk Organizer & Stationery Bundle",
+          "quantity": "1",
+          "unit_price": "16052.02",
+          "line_total": "16052.02"
+        },
+        {
+          "description": "Laser Toner Cartridge Multi-Pack",
+          "quantity": "4",
+          "unit_price": "3660.68",
+          "line_total": "14642.72"
+        }
+      ]
+    }
+  },
+  {
+    "document_id": "DOC-00033",
+    "layout": "multipage_detailed",
+    "input_type": "pdf",
+    "relpath": "datasets/AegisPay_Synthetic_Dataset_v2/documents/pdf/DOC-00033.pdf",
+    "invoice_id": "INV-00033",
+    "expected": {
+      "vendor_name": "Lumina Systems Group",
+      "vendor_tax_id": "DE761587312",
+      "buyer_name": "AegisPay Technologies Pvt Ltd",
+      "buyer_tax_id": "36AABCA9999K1Z5",
+      "invoice_number": "LUM-2412-0396",
+      "invoice_date": "2024-12-10",
+      "due_date": "2025-02-08",
+      "po_number": "PO-01103",
+      "currency": "INR",
+      "subtotal": "38874.01",
+      "tax_rate": "0.18",
+      "tax_amount": "6997.32",
+      "discount": "0.0",
+      "shipping_cost": "450.0",
+      "total_amount": "46321.33",
+      "line_items": [
+        {
+          "description": "Whiteboard & Conference Kit",
+          "quantity": "5",
+          "unit_price": "2254.82",
+          "line_total": "11274.1"
+        },
+        {
+          "description": "Desk Organizer & Stationery Bundle",
+          "quantity": "3",
+          "unit_price": "2812.48",
+          "line_total": "8437.44"
+        },
+        {
+          "description": "Ergonomic Mesh Task Chair",
+          "quantity": "1",
+          "unit_price": "6865.53",
+          "line_total": "6865.53"
+        },
+        {
+          "description": "Laser Toner Cartridge Multi-Pack",
+          "quantity": "6",
+          "unit_price": "2049.49",
+          "line_total": "12296.94"
+        }
+      ]
+    }
+  }
+]
