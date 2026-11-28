@@ -1,0 +1,1037 @@
+[
+  {
+    "source": "drew-ipp/invoice-extraction-benchmark",
+    "id": "currency-nad-1",
+    "category": "currency/easy/pdf",
+    "path": "datasets/hf_eval_100/drew_ipp/35_currency-nad-1.pdf",
+    "expected": {
+      "vendor_name": "Okavango Packaging (Pty) Ltd",
+      "invoice_number": "INV-2026-71012",
+      "invoice_date": "2026-07-06",
+      "currency": "NAD",
+      "subtotal": 50240.32,
+      "tax_amount": 7536.05,
+      "total_amount": 57776.37,
+      "line_items": [
+        {
+          "description": "Hydraulic hose 1/2in, per metre",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 5140.3
+        },
+        {
+          "description": "Copy paper A4 80gsm, box of 5 reams",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 2000.94
+        },
+        {
+          "description": "Stretch wrap film 500mm x 300m",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 4356.96
+        },
+        {
+          "description": "Truck tyre 315/80R22.5 drive",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 38742.12
+        }
+      ]
+    }
+  },
+  {
+    "source": "drew-ipp/invoice-extraction-benchmark",
+    "id": "currency-nad-2",
+    "category": "currency/easy/pdf",
+    "path": "datasets/hf_eval_100/drew_ipp/36_currency-nad-2.pdf",
+    "expected": {
+      "vendor_name": "Namib Sands Workshop Supplies CC",
+      "invoice_number": "079582",
+      "invoice_date": "2026-02-15",
+      "currency": "NAD",
+      "subtotal": 10136.89,
+      "tax_amount": 1520.53,
+      "total_amount": 11657.42,
+      "line_items": [
+        {
+          "description": "Ratchet straps 50mm x 9m (4)",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 2267.68
+        },
+        {
+          "description": "LED work lamp 24V",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 2610.86
+        },
+        {
+          "description": "Hex bolts M12 x 50 galvanised (box 50)",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 2510.1
+        },
+        {
+          "description": "Safety boots, steel toe, size 9",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 2748.25
+        }
+      ]
+    }
+  },
+  {
+    "source": "drew-ipp/invoice-extraction-benchmark",
+    "id": "currency-eur-1",
+    "category": "currency/easy/pdf",
+    "path": "datasets/hf_eval_100/drew_ipp/37_currency-eur-1.pdf",
+    "expected": {
+      "vendor_name": "Nordhafen Workshop Supplies GmbH",
+      "invoice_number": "2026/4301",
+      "invoice_date": "2026-01-18",
+      "currency": "EUR",
+      "subtotal": 13947.32,
+      "tax_amount": 2649.99,
+      "total_amount": 16597.31,
+      "line_items": [
+        {
+          "description": "Nitrile work gloves, size L (pack 12)",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 1923.32
+        },
+        {
+          "description": "Safety boots, steel toe, size 9",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 6308.46
+        },
+        {
+          "description": "Air filter element, heavy duty",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 1706.16
+        },
+        {
+          "description": "Stretch wrap film 500mm x 300m",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 4009.38
+        }
+      ]
+    }
+  },
+  {
+    "source": "drew-ipp/invoice-extraction-benchmark",
+    "id": "currency-eur-2",
+    "category": "currency/easy/pdf",
+    "path": "datasets/hf_eval_100/drew_ipp/38_currency-eur-2.pdf",
+    "expected": {
+      "vendor_name": "Waalhaven Industrial Supply B.V.",
+      "invoice_number": "BN-19064",
+      "invoice_date": "2025-06-06",
+      "currency": "EUR",
+      "subtotal": 8367.15,
+      "tax_amount": 1757.1,
+      "total_amount": 10124.25,
+      "line_items": [
+        {
+          "description": "Safety boots, steel toe, size 9",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 1810.24
+        },
+        {
+          "description": "Ratchet straps 50mm x 9m (4)",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 2750.13
+        },
+        {
+          "description": "Toner cartridge, black, high yield",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 2649.66
+        },
+        {
+          "description": "Copy paper A4 80gsm, box of 5 reams",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 1157.12
+        }
+      ]
+    }
+  },
+  {
+    "source": "drew-ipp/invoice-extraction-benchmark",
+    "id": "currency-gbp-1",
+    "category": "currency/easy/pdf",
+    "path": "datasets/hf_eval_100/drew_ipp/39_currency-gbp-1.pdf",
+    "expected": {
+      "vendor_name": "Mersey Engineering Supplies Limited",
+      "invoice_number": "INV-2026-52362",
+      "invoice_date": "2025-08-27",
+      "currency": "GBP",
+      "subtotal": 20266.25,
+      "tax_amount": 4053.25,
+      "total_amount": 24319.5,
+      "line_items": [
+        {
+          "description": "Hex bolts M12 x 50 galvanised (box 50)",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 740.68
+        },
+        {
+          "description": "Truck tyre 315/80R22.5 drive",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 12916.76
+        },
+        {
+          "description": "LED work lamp 24V",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 3691.89
+        },
+        {
+          "description": "Safety boots, steel toe, size 9",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 2916.92
+        }
+      ]
+    }
+  },
+  {
+    "source": "drew-ipp/invoice-extraction-benchmark",
+    "id": "currency-gbp-2",
+    "category": "currency/easy/pdf",
+    "path": "datasets/hf_eval_100/drew_ipp/40_currency-gbp-2.pdf",
+    "expected": {
+      "vendor_name": "Pennine Tyre & Parts plc",
+      "invoice_number": "TI055128",
+      "invoice_date": "2025-02-06",
+      "currency": "GBP",
+      "subtotal": 17884.04,
+      "tax_amount": 3576.81,
+      "total_amount": 21460.85,
+      "line_items": [
+        {
+          "description": "Truck tyre 315/80R22.5 drive",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 4444.22
+        },
+        {
+          "description": "Angle grinder discs 115mm (10)",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 473.88
+        },
+        {
+          "description": "Toner cartridge, black, high yield",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 2831.04
+        },
+        {
+          "description": "Brake pads, trailer axle set",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 10134.9
+        }
+      ]
+    }
+  },
+  {
+    "source": "drew-ipp/invoice-extraction-benchmark",
+    "id": "currency-zmw-1",
+    "category": "currency/easy/pdf",
+    "path": "datasets/hf_eval_100/drew_ipp/41_currency-zmw-1.pdf",
+    "expected": {
+      "vendor_name": "Zambezi Reach Engineering Supplies Ltd",
+      "invoice_number": "2026/5565",
+      "invoice_date": "2025-01-25",
+      "currency": "ZMW",
+      "subtotal": 43637.88,
+      "tax_amount": 6982.06,
+      "total_amount": 50619.94,
+      "line_items": [
+        {
+          "description": "Safety boots, steel toe, size 9",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 7646.58
+        },
+        {
+          "description": "Stretch wrap film 500mm x 300m",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 5129.64
+        },
+        {
+          "description": "Truck tyre 315/80R22.5 drive",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 24697.38
+        },
+        {
+          "description": "Brake pads, trailer axle set",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 6164.28
+        }
+      ]
+    }
+  },
+  {
+    "source": "drew-ipp/invoice-extraction-benchmark",
+    "id": "currency-zmw-2",
+    "category": "currency/easy/pdf",
+    "path": "datasets/hf_eval_100/drew_ipp/42_currency-zmw-2.pdf",
+    "expected": {
+      "vendor_name": "Chisamba Office Supplies Limited",
+      "invoice_number": "IN0009050",
+      "invoice_date": "2025-12-02",
+      "currency": "ZMW",
+      "subtotal": 62396.32,
+      "tax_amount": 9983.41,
+      "total_amount": 72379.73,
+      "line_items": [
+        {
+          "description": "Brake pads, trailer axle set",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 6386.4
+        },
+        {
+          "description": "Copy paper A4 80gsm, box of 5 reams",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 2476.72
+        },
+        {
+          "description": "Truck tyre 315/80R22.5 drive",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 47547.2
+        },
+        {
+          "description": "Stretch wrap film 500mm x 300m",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 5986.0
+        }
+      ]
+    }
+  },
+  {
+    "source": "drew-ipp/invoice-extraction-benchmark",
+    "id": "currency-nad-bare-dollar",
+    "category": "currency/hard/pdf",
+    "path": "datasets/hf_eval_100/drew_ipp/43_currency-nad-bare-dollar.pdf",
+    "expected": {
+      "vendor_name": "Skeleton Bay Engineering Supplies (Pty) Ltd",
+      "invoice_number": "016850",
+      "invoice_date": "2025-04-02",
+      "currency": "NAD",
+      "subtotal": 11070.82,
+      "tax_amount": 1660.62,
+      "total_amount": 12731.44,
+      "line_items": [
+        {
+          "description": "Stretch wrap film 500mm x 300m",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 2247.96
+        },
+        {
+          "description": "Hex bolts M12 x 50 galvanised (box 50)",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 2061.25
+        },
+        {
+          "description": "Angle grinder discs 115mm (10)",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 2033.52
+        },
+        {
+          "description": "Engine oil 15W-40, 20 L drum",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 4728.09
+        }
+      ]
+    }
+  },
+  {
+    "source": "drew-ipp/invoice-extraction-benchmark",
+    "id": "currency-dual-usd-zar-1",
+    "category": "currency/hard/pdf",
+    "path": "datasets/hf_eval_100/drew_ipp/44_currency-dual-usd-zar-1.pdf",
+    "expected": {
+      "vendor_name": "Vaalrand Clearing & Forwarding (Pty) Ltd",
+      "invoice_number": "2026/8313",
+      "invoice_date": "2025-11-18",
+      "currency": "ZAR",
+      "subtotal": 3314.2,
+      "tax_amount": 0.0,
+      "total_amount": 3314.2,
+      "line_items": [
+        {
+          "description": "Cargo inspection attendance",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 52.94
+        },
+        {
+          "description": "Customs clearance fee",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 105.04
+        },
+        {
+          "description": "Bill of entry preparation",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 21.64
+        }
+      ]
+    }
+  },
+  {
+    "source": "drew-ipp/invoice-extraction-benchmark",
+    "id": "currency-dual-eur-nad-2",
+    "category": "currency/hard/pdf",
+    "path": "datasets/hf_eval_100/drew_ipp/45_currency-dual-eur-nad-2.pdf",
+    "expected": {
+      "vendor_name": "Erongo Forwarding (Pty) Ltd",
+      "invoice_number": "BA-19242",
+      "invoice_date": "2025-11-28",
+      "currency": "NAD",
+      "subtotal": 3247.51,
+      "tax_amount": 0.0,
+      "total_amount": 3247.51,
+      "line_items": [
+        {
+          "description": "Delivery order handling",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 37.09
+        },
+        {
+          "description": "Cargo inspection attendance",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 58.39
+        },
+        {
+          "description": "Customs clearance fee",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 67.0
+        }
+      ]
+    }
+  },
+  {
+    "source": "drew-ipp/invoice-extraction-benchmark",
+    "id": "currency-dual-usd-zar-3",
+    "category": "currency/hard/pdf",
+    "path": "datasets/hf_eval_100/drew_ipp/46_currency-dual-usd-zar-3.pdf",
+    "expected": {
+      "vendor_name": "Kransberg Clearing & Forwarding (Pty) Ltd",
+      "invoice_number": "098052",
+      "invoice_date": "2026-02-06",
+      "currency": "ZAR",
+      "subtotal": 1709.7,
+      "tax_amount": 256.46,
+      "total_amount": 1966.16,
+      "line_items": [
+        {
+          "description": "Documentation fee",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 27.56
+        },
+        {
+          "description": "Delivery order handling",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 39.31
+        },
+        {
+          "description": "Cargo inspection attendance",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 25.79
+        }
+      ]
+    }
+  },
+  {
+    "source": "drew-ipp/invoice-extraction-benchmark",
+    "id": "currency-dual-usd-nad-4",
+    "category": "currency/hard/pdf",
+    "path": "datasets/hf_eval_100/drew_ipp/47_currency-dual-usd-nad-4.pdf",
+    "expected": {
+      "vendor_name": "Kunene Clearing & Forwarding (Pty) Ltd",
+      "invoice_number": "F-26-9064",
+      "invoice_date": "2026-03-16",
+      "currency": "NAD",
+      "subtotal": 3581.1,
+      "tax_amount": 0.0,
+      "total_amount": 3581.1,
+      "line_items": [
+        {
+          "description": "Documentation fee",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 26.02
+        },
+        {
+          "description": "Customs clearance fee",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 136.39
+        },
+        {
+          "description": "Cargo inspection attendance",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 32.3
+        }
+      ]
+    }
+  },
+  {
+    "source": "drew-ipp/invoice-extraction-benchmark",
+    "id": "currency-multi-line-zar",
+    "category": "currency/hard/pdf",
+    "path": "datasets/hf_eval_100/drew_ipp/48_currency-multi-line-zar.pdf",
+    "expected": {
+      "vendor_name": "Klipspruit Border Services CC",
+      "invoice_number": "KL-69497",
+      "invoice_date": "2026-01-21",
+      "currency": "ZAR",
+      "subtotal": 43054.8,
+      "tax_amount": 6458.22,
+      "total_amount": 49513.02,
+      "line_items": [
+        {
+          "description": "Ocean freight Shanghai - Walvis Bay",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 33282.51
+        },
+        {
+          "description": "Origin handling",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 6838.42
+        },
+        {
+          "description": "Port dues",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 2317.48
+        },
+        {
+          "description": "Cargo dues",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 616.39
+        }
+      ]
+    }
+  },
+  {
+    "source": "drew-ipp/invoice-extraction-benchmark",
+    "id": "currency-multi-line-nad",
+    "category": "currency/hard/pdf",
+    "path": "datasets/hf_eval_100/drew_ipp/49_currency-multi-line-nad.pdf",
+    "expected": {
+      "vendor_name": "Etosha Gate Clearing & Forwarding (Pty) Ltd",
+      "invoice_number": "AA-80309",
+      "invoice_date": "2026-08-15",
+      "currency": "NAD",
+      "subtotal": 51530.43,
+      "tax_amount": 7729.56,
+      "total_amount": 59259.99,
+      "line_items": [
+        {
+          "description": "Ocean freight Shanghai - Walvis Bay",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 41968.58
+        },
+        {
+          "description": "Origin handling",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 7424.51
+        },
+        {
+          "description": "Port dues",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 1069.8
+        },
+        {
+          "description": "Cargo dues",
+          "quantity": null,
+          "unit_price": null,
+          "line_total": 1067.54
+        }
+      ]
+    }
+  },
+  {
+    "source": "GokulRajaR/invoice-ocr-json",
+    "id": "gokul_35",
+    "category": "invoice-ocr-json",
+    "path": "datasets/hf_eval_100/gokulraja/gokul_35.png",
+    "expected": {
+      "vendor_name": "Wilson PLC",
+      "invoice_number": null,
+      "invoice_date": "2013-03-03",
+      "currency": null,
+      "subtotal": "$ 1 699,98",
+      "tax_amount": "$ 170,00",
+      "total_amount": "$ 1 869,98",
+      "line_items": [
+        {
+          "description": "Microsoft Xbox Series X Console Pre-Order - CONFIRMED",
+          "quantity": "2,00",
+          "unit_price": "849,99",
+          "line_total": "1 699,98"
+        }
+      ]
+    }
+  },
+  {
+    "source": "GokulRajaR/invoice-ocr-json",
+    "id": "gokul_36",
+    "category": "invoice-ocr-json",
+    "path": "datasets/hf_eval_100/gokulraja/gokul_36.png",
+    "expected": {
+      "vendor_name": "Collins Ltd",
+      "invoice_number": "84991865",
+      "invoice_date": "2012-03-18",
+      "currency": null,
+      "subtotal": 89.78,
+      "tax_amount": 8.98,
+      "total_amount": 98.76,
+      "line_items": [
+        {
+          "description": "Lilly Pulitzer XS Spike the Punch Cassie Cotton Dress with Quarter Sleeves",
+          "quantity": 2.0,
+          "unit_price": 44.89,
+          "line_total": 89.78
+        }
+      ]
+    }
+  },
+  {
+    "source": "GokulRajaR/invoice-ocr-json",
+    "id": "gokul_37",
+    "category": "invoice-ocr-json",
+    "path": "datasets/hf_eval_100/gokulraja/gokul_37.png",
+    "expected": {
+      "vendor_name": "Thomas Group",
+      "invoice_number": "43694828",
+      "invoice_date": "2016-03-13",
+      "currency": null,
+      "subtotal": null,
+      "tax_amount": null,
+      "total_amount": null,
+      "line_items": [
+        {
+          "description": "Soft Sheepskin Mat Faux Fur Rug Small Shaggy Non Slip Floor Carpet Yellow",
+          "quantity": 4.0,
+          "unit_price": 8.4,
+          "line_total": 33.6
+        },
+        {
+          "description": "Color Skull Series Small Large Long Floor Carpet Area Rugs Various Size Soft Rug",
+          "quantity": 5.0,
+          "unit_price": 36.3,
+          "line_total": 181.5
+        },
+        {
+          "description": "Abstract Living Room Carpet Home Decor Nordic Style Bedside Area Rug Floor Mats",
+          "quantity": 3.0,
+          "unit_price": 24.01,
+          "line_total": 72.03
+        }
+      ]
+    }
+  },
+  {
+    "source": "GokulRajaR/invoice-ocr-json",
+    "id": "gokul_38",
+    "category": "invoice-ocr-json",
+    "path": "datasets/hf_eval_100/gokulraja/gokul_38.png",
+    "expected": {
+      "vendor_name": null,
+      "invoice_number": null,
+      "invoice_date": null,
+      "currency": null,
+      "subtotal": null,
+      "tax_amount": null,
+      "total_amount": null,
+      "line_items": [
+        {
+          "description": "50ml Helical Mixer 1:1 & 2:1 72 nozzles/case",
+          "quantity": 4,
+          "unit_price": null,
+          "line_total": null
+        },
+        {
+          "description": "3M 777F RBC Belt 6\"x202\" 60YF 10belts/case (+/-10%)",
+          "quantity": 3,
+          "unit_price": null,
+          "line_total": null
+        },
+        {
+          "description": "3M 203 GP Masking Tape 24mm x 55m 36 rolls/case",
+          "quantity": 2,
+          "unit_price": null,
+          "line_total": null
+        },
+        {
+          "description": "3M 80 Rubber&Vinyl Spray Adh. Yellow 24 fl oz. 6 cans/case",
+          "quantity": 1,
+          "unit_price": null,
+          "line_total": null
+        }
+      ]
+    }
+  },
+  {
+    "source": "GokulRajaR/invoice-ocr-json",
+    "id": "gokul_39",
+    "category": "invoice-ocr-json",
+    "path": "datasets/hf_eval_100/gokulraja/gokul_39.png",
+    "expected": {
+      "vendor_name": "Khan-Wyatt",
+      "invoice_number": "19091235",
+      "invoice_date": "2020-04-22",
+      "currency": null,
+      "subtotal": null,
+      "tax_amount": null,
+      "total_amount": null,
+      "line_items": [
+        {
+          "description": "Desktop Computer Super Writemaster Intel Core Duo",
+          "quantity": 1.0,
+          "unit_price": 22.71,
+          "line_total": 22.71
+        },
+        {
+          "description": "Dell Desktop Computers \u24d8 Core i5 16GB 2TB HD 512GB SSD \u24d8 Windows 10 PC 22\" LCD",
+          "quantity": 4.0,
+          "unit_price": 139.95,
+          "line_total": 559.8
+        },
+        {
+          "description": "custom gaming computer",
+          "quantity": 3.0,
+          "unit_price": 450.0,
+          "line_total": 1350.0
+        },
+        {
+          "description": "gaming pc desktop computer intel i5",
+          "quantity": 3.0,
+          "unit_price": 850.0,
+          "line_total": 2550.0
+        },
+        {
+          "description": "Dell Optiplex 760 Windows 10 Professional Desktop Computer 4GB 160GB DVD",
+          "quantity": 4.0,
+          "unit_price": 99.95,
+          "line_total": 399.8
+        }
+      ]
+    }
+  },
+  {
+    "source": "GokulRajaR/invoice-ocr-json",
+    "id": "gokul_40",
+    "category": "invoice-ocr-json",
+    "path": "datasets/hf_eval_100/gokulraja/gokul_40.png",
+    "expected": {
+      "vendor_name": "Hicks and Sons",
+      "invoice_number": null,
+      "invoice_date": "2019-03-10",
+      "currency": null,
+      "subtotal": null,
+      "tax_amount": null,
+      "total_amount": null,
+      "line_items": [
+        {
+          "description": "26\"x26\" Top White Marble Coffee Table Historical Taj Mahal Art Black Friday Gift",
+          "quantity": 4.0,
+          "unit_price": 2226.0,
+          "line_total": 8904.0
+        },
+        {
+          "description": "18\"x14\" Modern Top Oval Coffee Table With 15\" Tall Stand Christmas Gift D\u00e9cor",
+          "quantity": 4.0,
+          "unit_price": 1200.0,
+          "line_total": 4800.0
+        },
+        {
+          "description": "15\"x15\" White Marble Coffee Table Top With 15\" Tall Stand Semi Precious Art Deco",
+          "quantity": 4.0,
+          "unit_price": 575.99,
+          "line_total": 2303.96
+        },
+        {
+          "description": "13 Inch Marble Coffee Table Stone Game Table Mother of Pearl with Check Pattern",
+          "quantity": 3.0,
+          "unit_price": 301.75,
+          "line_total": 905.25
+        }
+      ]
+    }
+  },
+  {
+    "source": "GokulRajaR/invoice-ocr-json",
+    "id": "gokul_41",
+    "category": "invoice-ocr-json",
+    "path": "datasets/hf_eval_100/gokulraja/gokul_41.png",
+    "expected": {
+      "vendor_name": "Jordan-Morse",
+      "invoice_number": null,
+      "invoice_date": "2017-04-04",
+      "currency": null,
+      "subtotal": 8.18,
+      "tax_amount": 0.8200000000000001,
+      "total_amount": 9.0,
+      "line_items": [
+        {
+          "description": "A History of Christianity Vol. 1: Beginnings to 1500 by Kenneth S. Latourette",
+          "quantity": 2.0,
+          "unit_price": 4.09,
+          "line_total": 8.18
+        }
+      ]
+    }
+  },
+  {
+    "source": "GokulRajaR/invoice-ocr-json",
+    "id": "gokul_42",
+    "category": "invoice-ocr-json",
+    "path": "datasets/hf_eval_100/gokulraja/gokul_42.png",
+    "expected": {
+      "vendor_name": null,
+      "invoice_number": null,
+      "invoice_date": null,
+      "currency": null,
+      "subtotal": null,
+      "tax_amount": null,
+      "total_amount": null,
+      "line_items": []
+    }
+  },
+  {
+    "source": "GokulRajaR/invoice-ocr-json",
+    "id": "gokul_43",
+    "category": "invoice-ocr-json",
+    "path": "datasets/hf_eval_100/gokulraja/gokul_43.png",
+    "expected": {
+      "vendor_name": "Love Inc",
+      "invoice_number": "79064100",
+      "invoice_date": "2018-05-25",
+      "currency": null,
+      "subtotal": 84.44,
+      "tax_amount": 8.44,
+      "total_amount": 92.88,
+      "line_items": [
+        {
+          "description": "Rickshaw Decoration Gift Wine Rack Retro Holder Bar Home Ornaments Vintage Iron",
+          "quantity": "1,00",
+          "unit_price": 71.49,
+          "line_total": 71.49
+        },
+        {
+          "description": "New without boxes heavy duty plastic wine glasses lot of 16",
+          "quantity": "1,00",
+          "unit_price": 12.95,
+          "line_total": 12.95
+        }
+      ]
+    }
+  },
+  {
+    "source": "GokulRajaR/invoice-ocr-json",
+    "id": "gokul_44",
+    "category": "invoice-ocr-json",
+    "path": "datasets/hf_eval_100/gokulraja/gokul_44.png",
+    "expected": {
+      "vendor_name": null,
+      "invoice_number": null,
+      "invoice_date": "Oct. 13, 2023",
+      "currency": null,
+      "subtotal": null,
+      "tax_amount": null,
+      "total_amount": null,
+      "line_items": []
+    }
+  },
+  {
+    "source": "GokulRajaR/invoice-ocr-json",
+    "id": "gokul_45",
+    "category": "invoice-ocr-json",
+    "path": "datasets/hf_eval_100/gokulraja/gokul_45.png",
+    "expected": {
+      "vendor_name": "Davis, Evans and Cooper",
+      "invoice_number": "24342647",
+      "invoice_date": "2020-05-07",
+      "currency": null,
+      "subtotal": 4112.98,
+      "tax_amount": 411.3,
+      "total_amount": 4524.28,
+      "line_items": [
+        {
+          "description": "15\"x15\" White Marble Coffee Table Top With 15\" Tall Stand Semi Precious Art Deco",
+          "quantity": 4.0,
+          "unit_price": 575.99,
+          "line_total": 2303.96
+        },
+        {
+          "description": "12\" Marble Lapis Inlay Chess Table Top With 2\" Pieces & 15\" Wooden Stand W537",
+          "quantity": 3.0,
+          "unit_price": 444.6,
+          "line_total": 1333.8
+        },
+        {
+          "description": "18\"x18\" White Hand Curved Top Coffee Table Inlay Decorative Gift For Her Wedding",
+          "quantity": 1.0,
+          "unit_price": 475.22,
+          "line_total": 475.22
+        }
+      ]
+    }
+  },
+  {
+    "source": "GokulRajaR/invoice-ocr-json",
+    "id": "gokul_46",
+    "category": "invoice-ocr-json",
+    "path": "datasets/hf_eval_100/gokulraja/gokul_46.png",
+    "expected": {
+      "vendor_name": null,
+      "invoice_number": null,
+      "invoice_date": null,
+      "currency": null,
+      "subtotal": null,
+      "tax_amount": null,
+      "total_amount": null,
+      "line_items": [
+        {
+          "description": "20 101740 4179 Prot.Tp. 12\"x1000' CLEAR MOQ 6 rolls",
+          "quantity": 2,
+          "unit_price": null,
+          "line_total": null
+        },
+        {
+          "description": "Activator CREAM 5-gal 5 gallons/pailt",
+          "quantity": 4,
+          "unit_price": null,
+          "line_total": null
+        },
+        {
+          "description": "Permabond 105 Cyanoacrylate 1-oz 10 bottles/case",
+          "quantity": 3,
+          "unit_price": null,
+          "line_total": null
+        },
+        {
+          "description": "Activator CREAM 5-gal 5 gallons/pailt",
+          "quantity": 1,
+          "unit_price": null,
+          "line_total": null
+        }
+      ]
+    }
+  },
+  {
+    "source": "GokulRajaR/invoice-ocr-json",
+    "id": "gokul_47",
+    "category": "invoice-ocr-json",
+    "path": "datasets/hf_eval_100/gokulraja/gokul_47.png",
+    "expected": {
+      "vendor_name": "Ford, Kelley and Morris",
+      "invoice_number": null,
+      "invoice_date": "2011-09-25",
+      "currency": null,
+      "subtotal": null,
+      "tax_amount": null,
+      "total_amount": null,
+      "line_items": [
+        {
+          "description": "CUSTOM BUILT AMD RYZEN THREADRIPPER GAMING COMPUTER , 32 GB RAM",
+          "quantity": 4.0,
+          "unit_price": 1400.0,
+          "line_total": 5600.0
+        },
+        {
+          "description": "Vintage Microsolutions Pentium 133mhz Desktop Tower PC Windows 95 5.25 Floppy",
+          "quantity": 3.0,
+          "unit_price": 390.0,
+          "line_total": 1170.0
+        }
+      ]
+    }
+  },
+  {
+    "source": "GokulRajaR/invoice-ocr-json",
+    "id": "gokul_48",
+    "category": "invoice-ocr-json",
+    "path": "datasets/hf_eval_100/gokulraja/gokul_48.png",
+    "expected": {
+      "vendor_name": "Scott-Howard",
+      "invoice_number": "37451664",
+      "invoice_date": "2020-06-11",
+      "currency": null,
+      "subtotal": "$ 139,93",
+      "tax_amount": "$ 13,99",
+      "total_amount": "$ 153,92",
+      "line_items": [
+        {
+          "description": "PUMA Boys Youth Universal FG Jr Soccer Cleats 2.5 White High Red NEW Futbol",
+          "quantity": "2,00",
+          "unit_price": "19,99",
+          "line_total": "39,98"
+        },
+        {
+          "description": "Lotto Youth Boys Fuerzapura L500 Jr Soccer Cleats Size 2.5 White Blue M6147 2.5Y",
+          "quantity": "5,00",
+          "unit_price": "19,99",
+          "line_total": "99,95"
+        }
+      ]
+    }
+  },
+  {
+    "source": "GokulRajaR/invoice-ocr-json",
+    "id": "gokul_49",
+    "category": "invoice-ocr-json",
+    "path": "datasets/hf_eval_100/gokulraja/gokul_49.png",
+    "expected": {
+      "vendor_name": null,
+      "invoice_number": null,
+      "invoice_date": null,
+      "currency": null,
+      "subtotal": null,
+      "tax_amount": null,
+      "total_amount": null,
+      "line_items": []
+    }
+  }
+]

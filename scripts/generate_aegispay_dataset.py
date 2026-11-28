@@ -219,10 +219,12 @@ TEMPLATE_NAMES = [
     "multipage_detailed",
 ]
 
+from aegispay_ocr.schema import gstin_check_digit
+
 BUYER_COMPANY = {
     "name": "AegisPay Technologies Pvt Ltd",
     "address": "Plot 42, Financial District, Nanakramguda, Hyderabad 500032, India",
-    "tax_id": "36AABCA9999K1Z5",
+    "tax_id": "36AABCA9999K1Z" + gstin_check_digit("36AABCA9999K1Z"),
 }
 
 
@@ -256,13 +258,14 @@ def allocate_fraud_counts(total_invoices: int, fraud_rate: float) -> dict[str, i
 
 
 def make_tax_id(country: str, rng: random.Random) -> str:
-    """Generate a plausible fictional tax identifier."""
+    """Generate a plausible fictional tax identifier (with valid mod-36 check digit for India)."""
     if country == "India":
         state = f"{rng.randint(10, 36):02d}"
         letters = "".join(rng.choices("ABCDEFGHIJKLMNOPQRSTUVWXYZ", k=5))
         digits = f"{rng.randint(1000, 9999)}"
         suffix = rng.choice("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
-        return f"{state}{letters}{digits}{suffix}1Z{rng.randint(1, 9)}"
+        prefix14 = f"{state}{letters}{digits}{suffix}1Z"
+        return f"{prefix14}{gstin_check_digit(prefix14)}"
     if country == "United States":
         return f"US-{rng.randint(10, 99)}-{rng.randint(1000000, 9999999)}"
     if country == "Germany":
@@ -285,8 +288,13 @@ def random_date(start: date, end: date, rng: random.Random) -> date:
     return start + timedelta(days=rng.randint(0, delta))
 
 
+_FORCE_INR_ONLY = False
+
+
 def choose_currency(country: str, rng: random.Random) -> str:
     """Pick currency aligned with vendor country, keeping INR primary (~75%)."""
+    if _FORCE_INR_ONLY:
+        return "INR"
     if country == "India":
         return rng.choices(["INR", "USD", "EUR"], weights=[0.90, 0.06, 0.04])[0]
     if country in ("United States", "Singapore"):
@@ -1591,12 +1599,15 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--output-dir", type=str, default=None, help="Output root directory (defaults to AegisPay_Synthetic_Dataset or _v2)")
     parser.add_argument("--generate-pdfs", action=argparse.BooleanOptionalAction, default=True, help="Generate invoice PDFs")
     parser.add_argument("--generate-images", action=argparse.BooleanOptionalAction, default=True, help="Generate scanned-style PNG images")
+    parser.add_argument("--inr-only", action="store_true", help="Force all generated invoices to use INR currency")
     return parser.parse_args()
 
 
 def main() -> None:
+    global _FORCE_INR_ONLY
     t0 = time.time()
     args = parse_args()
+    _FORCE_INR_ONLY = bool(args.inr_only)
     all_pages = (args.dataset_version == "v2") if args.all_pages is None else bool(args.all_pages)
     if args.output_dir is None:
         args.output_dir = (
@@ -1605,8 +1616,8 @@ def main() -> None:
             else "AegisPay_Synthetic_Dataset"
         )
 
-    if not (2000 <= args.num_invoices <= 5000):
-        print(f"ERROR: --num-invoices must be between 2000 and 5000 (got {args.num_invoices})", file=sys.stderr)
+    if not (100 <= args.num_invoices <= 5000):
+        print(f"ERROR: --num-invoices must be between 100 and 5000 (got {args.num_invoices})", file=sys.stderr)
         sys.exit(1)
     if not (0.05 <= args.fraud_rate <= 0.60):
         print(f"ERROR: --fraud-rate must be between 0.05 and 0.60 (got {args.fraud_rate})", file=sys.stderr)
