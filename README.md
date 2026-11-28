@@ -52,13 +52,23 @@ By default (`include_raw=False`), `aegispay-ocr` outputs lean JSON:
 - `vendor` / `buyer`: `name`, `tax_id`
 - `invoice`: `number`, `date` (`YYYY-MM-DD`), `due_date`, `po_number`, `currency`
 - `line_items`: `description`, `quantity`, `unit_price`, `line_total`
-- `totals`: `subtotal`, `tax_rate`, `tax_amount`, `cgst`, `sgst`, `igst`, `discount`, `shipping_cost`, `total_amount`
+- `totals`: `subtotal`, `tax_rate`, `tax_amount`, `cgst`, `sgst`, `igst`, `discount`, `shipping_cost`, `round_off`, `total_amount`
 - `validation`: `passed`, `needs_review`, `repairs`, `warnings`, `errors`
 
 ### Upstream Manipulation Signals for AegisPay Risk Engine
-- **`validation.errors`**: Arithmetic mismatches (`sum(line_items) != subtotal`, `subtotal - discount + tax + shipping != total_amount`, or `due_date < invoice_date`) signal potential invoice manipulation or tampering.
-- **`validation.needs_review`**: `true` when `errors` or automatic `repairs` occurred (e.g., GSTIN OCR character repair or missing `quantity` recovered via `line_total / unit_price`), routing the invoice for heightened scrutiny or human review.
-- **`validation.warnings`**: Non-fatal notices (such as mod-36 GSTIN checksum mismatches on synthetic IDs).
+- **`validation.errors`**: Arithmetic mismatches (`sum(line_items) != subtotal`, `subtotal - discount + tax + shipping + round_off != total_amount`, or `due_date < invoice_date`) signal potential invoice manipulation or tampering.
+- **`validation.needs_review`**: `true` when `errors` or automatic `repairs` occurred (e.g., checksum-verified single-char GSTIN OCR repair or missing `quantity` recovered via `line_total / unit_price`), routing the invoice for heightened scrutiny or human review.
+- **`validation.warnings`**: Non-fatal notices (`"ambiguous date"`, `"implied round-off"`, or mod-36 GSTIN checksum warnings on unfixable/synthetic IDs).
+
+## Testing & Verification
+
+```bash
+# Fast unit tests (<10 ms)
+python -m unittest discover -s tests -v
+
+# Integration smoke, v2 slice, and HF dev checks
+python scripts/verify.py
+```
 
 ## Repository Layout
 
@@ -68,13 +78,15 @@ AegisPay-OCR/
 ├── README.md
 ├── .gitignore
 ├── docs/
-│   └── ARCHITECTURE.md       # Pipeline architecture & AegisPay integration contract
-├── samples/                  # Built-in smoke fixtures (+ drop-in folder for real invoices)
+│   └── ARCHITECTURE.md          # Pipeline architecture & AegisPay integration contract
+├── eval/                        # Frozen held-out evaluation manifests
+├── samples/                     # Built-in smoke fixtures (+ drop-in folder for real invoices)
 ├── scripts/
 │   ├── generate_aegispay_dataset.py
-│   └── verify.py             # Unified regression & HF evaluation runner
+│   └── verify.py                # Unified regression & held-out verification runner
 ├── src/
-│   └── aegispay_ocr/         # Core package
+│   └── aegispay_ocr/            # Core package
 └── tests/
-    └── phase1_manifest.json  # 12-invoice stratified test slice
+    ├── phase1_manifest.json     # 12-invoice stratified test slice
+    └── test_core.py             # Fast unit tests
 ```
