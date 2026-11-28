@@ -1,0 +1,109 @@
+
+# ==============================
+# Operating System
+# ==============================
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# ==============================
+# Virtual Environments
+# ==============================
+venv/
+env/
+.venv/
+ENV/
+
+# ==============================
+# Jupyter Notebook
+# ==============================
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# ==============================
+# IDEs and Editors
+# ==============================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ==============================
+# Environment Variables / Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials.json
+service-account*.json
+
+# ==============================
+# Datasets
+# ==============================
+datasets/
+dataset/
+data/
+raw/
+processed/
+train/
+valid/
+validation/
+test/
+
+# Common dataset archives
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+
+# ==============================
+# Deep Learning Model Weights
+# ==============================
+*.pt
+*.pth
+*.onnx
+*.h5
+*.hdf5
+*.ckpt
+*.safetensors
+*.engine
+*.tflite
+
+# ==============================
+# Training Outputs
+# ==============================
+runs/
+wandb/
+mlruns/
+lightning_logs/
+outputs/
+checkpoints/
+logs/
+
+# ==============================
+# Temporary Files
+# ==============================
+*.log
+*.tmp
+*.bak
+*.cache
+
