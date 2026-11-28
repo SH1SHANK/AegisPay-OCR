@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import functools
 import sys
 import time
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -13,6 +15,35 @@ from aegispay_ocr.parser import InvoiceParser
 from aegispay_ocr.validator import validate_invoice
 
 SUPPORTED_EXTENSIONS = {".pdf", ".png", ".jpg", ".jpeg", ".tiff", ".webp"}
+
+
+@dataclass(frozen=True)
+class BatchSummary:
+    """Aggregate execution metrics across a batch of processed invoices."""
+
+    total_files: int
+    passed: int
+    needs_review: int
+    errors: int
+    avg_ms_per_page: float
+
+
+def summarize_batch(results: list[dict[str, Any]]) -> BatchSummary:
+    """Compute batch-level pass, review, error, and latency statistics."""
+    total_files = len(results)
+    errors = sum(1 for r in results if "error" in r)
+    passed = sum(1 for r in results if "validation" in r and r["validation"]["passed"])
+    needs_review = sum(1 for r in results if "validation" in r and r["validation"]["needs_review"])
+    total_pages = sum(r["meta"]["num_pages"] for r in results)
+    total_ms = sum(r["meta"]["latency_ms"] for r in results)
+    avg_ms = (total_ms / total_pages) if total_pages else 0.0
+    return BatchSummary(
+        total_files=total_files,
+        passed=passed,
+        needs_review=needs_review,
+        errors=errors,
+        avg_ms_per_page=avg_ms,
+    )
 
 
 class InvoicePipeline:
@@ -63,12 +94,11 @@ class InvoicePipeline:
         return results
 
 
-_DEFAULT_PIPELINE: InvoicePipeline | None = None
+@functools.lru_cache(maxsize=1)
+def _default_pipeline() -> InvoicePipeline:
+    return InvoicePipeline()
 
 
 def parse_invoice(path: str | Path, include_raw: bool = False) -> dict[str, Any]:
     """Convenience entry point for parsing a single invoice file into a JSON-ready dict."""
-    global _DEFAULT_PIPELINE
-    if _DEFAULT_PIPELINE is None:
-        _DEFAULT_PIPELINE = InvoicePipeline()
-    return _DEFAULT_PIPELINE.process_file(path, include_raw=include_raw)
+    return _default_pipeline().process_file(path, include_raw=include_raw)

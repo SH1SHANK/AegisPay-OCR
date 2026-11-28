@@ -2,9 +2,34 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import asdict, dataclass, field
 from decimal import Decimal
-from typing import Any, Optional
+from typing import Any
+
+CURRENCY_SYMBOL_MAP: dict[str, str] = {"₹": "INR", "$": "USD", "€": "EUR", "£": "GBP"}
+CURRENCY_CODES: tuple[str, ...] = ("INR", "USD", "EUR", "GBP", "ZAR", "NAD", "ZMW")
+
+GSTIN_REGEX = re.compile(r"^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$")
+_MOD36_CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+
+def gstin_check_digit(prefix14: str) -> str:
+    """Compute the 15th mod-36 check character for a 14-character Indian GSTIN prefix."""
+    total = 0
+    for idx, ch in enumerate(prefix14):
+        code = _MOD36_CHARS.index(ch)
+        factor = 1 if idx % 2 == 0 else 2
+        prod = code * factor
+        total += (prod // 36) + (prod % 36)
+    return _MOD36_CHARS[(36 - (total % 36)) % 36]
+
+
+def gstin_checksum_valid(gstin: str) -> bool:
+    """Verify standard Indian GSTIN schema and mod-36 check digit."""
+    if not GSTIN_REGEX.match(gstin):
+        return False
+    return gstin[14] == gstin_check_digit(gstin[:14])
 
 
 @dataclass(frozen=True)
@@ -38,9 +63,9 @@ class BBox:
 class FieldValue:
     """Extracted scalar field with optional OCR confidence and bounding box."""
 
-    value: Optional[str] = None
-    confidence: Optional[float] = None
-    bbox: Optional[BBox] = None
+    value: str | None = None
+    confidence: float | None = None
+    bbox: BBox | None = None
 
 
 @dataclass
@@ -77,11 +102,13 @@ class InvoiceExtraction:
     subtotal: FieldValue = field(default_factory=FieldValue)
     tax_rate: FieldValue = field(default_factory=FieldValue)
     tax_amount: FieldValue = field(default_factory=FieldValue)
+    tax_lines: list[FieldValue] = field(default_factory=list)
     cgst: FieldValue = field(default_factory=FieldValue)
     sgst: FieldValue = field(default_factory=FieldValue)
     igst: FieldValue = field(default_factory=FieldValue)
     discount: FieldValue = field(default_factory=FieldValue)
     shipping_cost: FieldValue = field(default_factory=FieldValue)
+    round_off: FieldValue = field(default_factory=FieldValue)
     total_amount: FieldValue = field(default_factory=FieldValue)
 
     def to_dict(self) -> dict[str, Any]:
@@ -89,7 +116,7 @@ class InvoiceExtraction:
         return asdict(self)
 
 
-def _dec_to_float(val: Optional[Decimal]) -> Optional[float]:
+def _dec_to_float(val: Decimal | None) -> float | None:
     if val is None:
         return None
     return round(float(val), 2)
@@ -99,10 +126,10 @@ def _dec_to_float(val: Optional[Decimal]) -> Optional[float]:
 class NormalizedLineItem:
     """Normalized and arithmetic-checked invoice line item."""
 
-    description: Optional[str] = None
-    quantity: Optional[int] = None
-    unit_price: Optional[Decimal] = None
-    line_total: Optional[Decimal] = None
+    description: str | None = None
+    quantity: int | None = None
+    unit_price: Decimal | None = None
+    line_total: Decimal | None = None
 
 
 @dataclass
@@ -123,39 +150,41 @@ class NormalizedInvoice:
     raw: InvoiceExtraction
 
     # Document metadata
-    source_file: Optional[str] = None
+    source_file: str | None = None
     num_pages: int = 1
     latency_ms: float = 0.0
 
     # Header / Parties
-    vendor_name: Optional[str] = None
-    vendor_tax_id: Optional[str] = None
-    buyer_name: Optional[str] = None
-    buyer_tax_id: Optional[str] = None
+    vendor_name: str | None = None
+    vendor_tax_id: str | None = None
+    buyer_name: str | None = None
+    buyer_tax_id: str | None = None
 
     # Metadata
-    invoice_number: Optional[str] = None
-    invoice_date: Optional[str] = None
-    due_date: Optional[str] = None
-    po_number: Optional[str] = None
-    currency: Optional[str] = None
+    invoice_number: str | None = None
+    invoice_date: str | None = None
+    due_date: str | None = None
+    po_number: str | None = None
+    currency: str | None = None
 
     # Line Items
     line_items: list[NormalizedLineItem] = field(default_factory=list)
 
     # Totals
-    subtotal: Optional[Decimal] = None
-    tax_rate: Optional[Decimal] = None
-    tax_amount: Optional[Decimal] = None
-    cgst: Optional[Decimal] = None
-    sgst: Optional[Decimal] = None
-    igst: Optional[Decimal] = None
-    discount: Optional[Decimal] = None
-    shipping_cost: Optional[Decimal] = None
-    total_amount: Optional[Decimal] = None
+    subtotal: Decimal | None = None
+    tax_rate: Decimal | None = None
+    tax_amount: Decimal | None = None
+    cgst: Decimal | None = None
+    sgst: Decimal | None = None
+    igst: Decimal | None = None
+    discount: Decimal | None = None
+    shipping_cost: Decimal | None = None
+    round_off: Decimal | None = None
+    total_amount: Decimal | None = None
 
     repairs: list[str] = field(default_factory=list)
-    validation: Optional[ValidationReport] = None
+    warnings: list[str] = field(default_factory=list)
+    validation: ValidationReport | None = None
 
     def to_dict(self, include_raw: bool = False) -> dict[str, Any]:
         """Serialize normalized invoice to lean JSON (or include raw provenance when include_raw=True)."""
@@ -203,6 +232,7 @@ class NormalizedInvoice:
                 "igst": _dec_to_float(self.igst),
                 "discount": _dec_to_float(self.discount),
                 "shipping_cost": _dec_to_float(self.shipping_cost),
+                "round_off": _dec_to_float(self.round_off),
                 "total_amount": _dec_to_float(self.total_amount),
             },
             "validation": val_dict,

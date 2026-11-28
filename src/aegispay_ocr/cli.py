@@ -1,4 +1,4 @@
-"""CLI entry point: invox <path> / python -m src.cli <path>."""
+"""CLI entry point: aegispay-ocr <path> / python -m aegispay_ocr.cli <path>."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from aegispay_ocr.pipeline import SUPPORTED_EXTENSIONS, InvoicePipeline
+from aegispay_ocr.pipeline import SUPPORTED_EXTENSIONS, InvoicePipeline, summarize_batch
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -61,13 +61,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     results = pipeline.process_directory(target, include_raw=args.debug)
-    total_files = len(results)
-    errors = sum(1 for r in results if "error" in r)
-    passed = sum(1 for r in results if "validation" in r and r["validation"]["passed"])
-    needs_review = sum(1 for r in results if "validation" in r and r["validation"]["needs_review"])
-    total_pages = sum(r["meta"]["num_pages"] for r in results)
-    total_ms = sum(r["meta"]["latency_ms"] for r in results)
-    avg_ms = (total_ms / total_pages) if total_pages else 0.0
+    summary = summarize_batch(results)
 
     if args.out:
         out_path = Path(args.out)
@@ -84,9 +78,10 @@ def main(argv: list[str] | None = None) -> int:
     else:
         print(json.dumps(results, indent=indent, ensure_ascii=False))
 
-    err_part = f" | {errors} errors" if errors else ""
+    err_part = f" | {summary.errors} errors" if summary.errors else ""
     print(
-        f"Processed {total_files} files | {passed} passed | {needs_review} needs_review{err_part} | avg {avg_ms:.1f} ms/page",
+        f"Processed {summary.total_files} files | {summary.passed} passed | "
+        f"{summary.needs_review} needs_review{err_part} | avg {summary.avg_ms_per_page:.1f} ms/page",
         file=sys.stderr,
     )
     return 0

@@ -2,34 +2,16 @@
 
 from __future__ import annotations
 
-import re
 from datetime import date
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
 
-from aegispay_ocr.schema import NormalizedInvoice, ValidationReport
-
-_GSTIN_REGEX = re.compile(r"^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$")
-_MOD36_CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-
-
-def _gstin_checksum_valid(gstin: str) -> bool:
-    """Verify standard Indian GSTIN mod-36 check digit (15th character)."""
-    if not _GSTIN_REGEX.match(gstin):
-        return False
-    total = 0
-    for idx, ch in enumerate(gstin[:14]):
-        code = _MOD36_CHARS.index(ch)
-        factor = 1 if idx % 2 == 0 else 2
-        prod = code * factor
-        total += (prod // 36) + (prod % 36)
-    expected_code = (36 - (total % 36)) % 36
-    return gstin[14] == _MOD36_CHARS[expected_code]
+from aegispay_ocr.schema import GSTIN_REGEX, NormalizedInvoice, ValidationReport, gstin_checksum_valid
 
 
 def validate_invoice(inv: NormalizedInvoice) -> NormalizedInvoice:
     """Run arithmetic cross-checks, safe quantity recovery, and sanity checks."""
     repairs = list(inv.repairs)
-    warnings: list[str] = []
+    warnings: list[str] = list(inv.warnings)
     errors: list[str] = []
 
     # 1. Line-item math & missing-quantity recovery
@@ -78,11 +60,24 @@ def validate_invoice(inv: NormalizedInvoice) -> NormalizedInvoice:
     if inv.subtotal is not None and inv.total_amount is not None:
         discount = inv.discount or Decimal("0.00")
         shipping = inv.shipping_cost or Decimal("0.00")
-        expected_total = inv.subtotal - discount + effective_tax + shipping
-        if abs(expected_total - inv.total_amount) > Decimal("0.05"):
-            errors.append(
-                f"total mismatch: {inv.subtotal} - {discount} + {effective_tax} + {shipping} = {expected_total} != {inv.total_amount}"
+        round_off = inv.round_off or Decimal("0.00")
+        expected_total = inv.subtotal - discount + effective_tax + shipping + round_off
+        diff = abs(expected_total - inv.total_amount)
+        if diff > Decimal("0.05"):
+            is_implied_round_off = (
+                inv.round_off is None
+                and diff < Decimal("1.00")
+                and inv.total_amount == inv.total_amount.to_integral_value()
+                and expected_total.quantize(Decimal("1"), rounding=ROUND_HALF_UP) == inv.total_amount
             )
+            if is_implied_round_off:
+                warnings.append(
+                    f"implied round-off: {expected_total} rounds to {inv.total_amount}"
+                )
+            else:
+                errors.append(
+                    f"total mismatch: {inv.subtotal} - {discount} + {effective_tax} + {shipping} + {round_off} = {expected_total} != {inv.total_amount}"
+                )
 
     # 3. Date sanity check
     if inv.invoice_date and inv.due_date:
@@ -94,16 +89,18 @@ def validate_invoice(inv: NormalizedInvoice) -> NormalizedInvoice:
         except ValueError:
             warnings.append(f"unparsed date format: invoice_date={inv.invoice_date!r}, due_date={inv.due_date!r}")
 
-    # 4. GSTIN format & checksum warning
+    # 4. GSTIN format & checksum warning (when 15-char candidate and Indian GST context)
+    is_gstin_ctx = inv.currency == "INR" or any(t is not None for t in (inv.cgst, inv.sgst, inv.igst))
     for fname in ("vendor_tax_id", "buyer_tax_id"):
         val = getattr(inv, fname)
-        if not val:
+        if not val or not is_gstin_ctx or len(val) != 15:
             continue
-        if len(val) == 15 and not val.startswith(("US", "DE")):
-            if not _GSTIN_REGEX.match(val):
-                warnings.append(f"{fname}: '{val}' does not match Indian GSTIN schema")
-            elif not _gstin_checksum_valid(val):
-                warnings.append(f"{fname}: '{val}' failed mod-36 GSTIN checksum (synthetic/non-standard)")
+        if not GSTIN_REGEX.match(val):
+            warnings.append(f"{fname}: '{val}' does not match Indian GSTIN schema")
+        elif not gstin_checksum_valid(val):
+            msg = f"{fname}: '{val}' failed mod-36 GSTIN checksum (synthetic/non-standard)"
+            if not any(fname in w and "failed checksum" in w for w in warnings):
+                warnings.append(msg)
 
     inv.repairs = repairs
     inv.validation = ValidationReport(
