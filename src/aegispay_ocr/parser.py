@@ -2,15 +2,16 @@
 
 from __future__ import annotations
 
+import os
 import statistics
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Sequence, Union
+from typing import Sequence
 
 from liteparse import LiteParse
 
-from src.schema import BBox
+from aegispay_ocr.schema import BBox
 
 
 @dataclass(frozen=True)
@@ -90,19 +91,26 @@ class InvoiceParser:
         dpi: float | None = None,
         quiet: bool = True,
     ) -> None:
+        if ocr_backend == "ocria-nano":
+            model_root = Path(os.environ.get("LITEPARSE_MODEL_DIR", Path.home() / ".cache/liteparse/models"))
+            if not (model_root / "ocria-nano").is_dir():
+                raise RuntimeError(
+                    "ocria-nano models not found in local LiteParse cache. "
+                    "Run: lit models pull ocria-nano"
+                )
         self._parser = LiteParse(
             ocr_backend=ocr_backend,
             dpi=dpi,
             quiet=quiet,
         )
 
-    def parse(self, source: Union[str, Path, Sequence[Union[str, Path]]]) -> ParsedDocument:
+    def parse(self, source: str | Path | Sequence[str | Path]) -> ParsedDocument:
         """Parse a PDF/image path or sequence of page image paths into PageTokens."""
         t0 = time.perf_counter()
         pages: list[PageTokens] = []
 
         if isinstance(source, (str, Path)):
-            sources: list[Union[str, Path]] = [source]
+            sources: list[str | Path] = [source]
             multi_image = False
         else:
             sources = list(source)
@@ -111,6 +119,8 @@ class InvoiceParser:
         page_offset = 0
         for src in sources:
             res = self._parser.parse(str(src))
+            if not res.pages:
+                raise ValueError(f"No extractable pages found in {src}")
             for idx, pg in enumerate(res.pages):
                 pnum = (page_offset + 1) if multi_image else (pg.page_num or idx + 1)
                 tokens = [

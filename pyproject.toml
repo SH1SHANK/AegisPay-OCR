@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aegispay-ocr"
+version = "1.0.0"
+description = "OCR & Document Ingestion Pipeline for the AegisPay Adaptive Payment Firewall"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "liteparse",
+]
+
+[project.scripts]
+aegispay-ocr = "aegispay_ocr.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["aegispay_ocr*"]
